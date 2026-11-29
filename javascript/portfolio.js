@@ -2,6 +2,7 @@
     'use strict';
     // Optional metadata can be overridden on each card with data-subtitle,
     // data-skills, data-media, data-video, data-poster and data-link.
+    // data-media and data-video accept comma-separated URLs.
     const extras = {
         'Project RAISE-UP': ['Responsible generative AI in education', 'Generative AI, AI Ethics, Education, Research, Policy'],
         'Project Swim-360': ['AI-driven swimming performance analysis', 'AI, Computer Vision, Wearable Sensors, Biomechanics'],
@@ -85,17 +86,17 @@
             const url = safeURL(src);
             if (url) items.push({ src: url.href, alt: data.title + ' — image ' + (i + 1), label: 'Image ' + (i + 1) });
         });
-        if (card.dataset.video) {
-            const url = safeURL(card.dataset.video);
+        (card.dataset.video || '').split(',').map(s => s.trim()).filter(Boolean).forEach((src, i) => {
+            const url = safeURL(src);
             if (url) {
                 const host = url.hostname.replace(/^www\./, '');
                 const id = host === 'youtu.be' ? url.pathname.split('/')[1] : url.searchParams.get('v') || url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1];
                 const youtube = ['youtube.com', 'youtu.be', 'm.youtube.com'].includes(host);
                 if (!youtube || (id && /^[\w-]{11}$/.test(id))) {
-                    items.push({ video: url.href, src: youtube ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : card.dataset.poster || data.image?.src, label: 'Video' });
+                    items.push({ video: url.href, src: youtube ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : card.dataset.poster || data.image?.src, label: 'Video ' + (i + 1) });
                 }
             }
-        }
+        });
         const wrapper = make('div', 'project-gallery');
         if (!items.length) return wrapper;
         const nav = make('div', 'project-gallery-nav');
