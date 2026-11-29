@@ -54,3 +54,9 @@
  .project-focus-hero{height:min(45dvh,56.25vw)}
  .project-focus-close{margin:10px 10px -52px auto}
 }
+
+/* Centre thumbnails when they fit; keep overflow accessible from the start. */
+.project-gallery-track{justify-content:safe center}
+@media(max-width:768px){
+ .project-gallery-track{justify-content:flex-start}
+}
