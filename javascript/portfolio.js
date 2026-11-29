@@ -4,8 +4,8 @@
     // data-skills, data-media, data-video, data-poster and data-link.
     // data-media and data-video accept comma-separated URLs.
     const extras = {
-        'Project RAISE-UP': ['Responsible generative AI in education', 'Generative AI, AI Ethics, Education, Research, Policy'],
-        'Project Swim-360': ['AI-driven swimming performance analysis', 'AI, Computer Vision, Wearable Sensors, Biomechanics'],
+        'Project RAISE-UP': ['Responsible AI for Higher education in Europe', 'Generative AI, AI Ethics, Education, Research, Policy'],
+        'Project Swim-360': ['SWIM-360 Multimodal Explainable AI for Holistic Swim Optimisation', 'AI, Computer Vision, Wearable Sensors, Biomechanics'],
         'JTELSS 2026': ['European Summer School on Technology Enhanced Learning', 'Educational Technology, Research, Collaboration'],
         'UNESCO - Youth Hackathon': ['TRUST · Tackling misinformation', 'Critical Thinking, AI Literacy, Education, Teamwork'],
         'EY Klimathon': ['First place · Intelligent tutoring concept', 'AI, Educational Technology, Innovation, Teamwork'],
@@ -19,7 +19,7 @@
         'University of Malta Gamejam|2023': ['Destined for Escape · Third place', 'Unity, Game Design, Enemy AI, Team Leadership'],
         'University of Malta Gamejam|2022': ['DABDA · Procedurally generated platformer', 'Unity, Programming, Procedural Generation'],
         'Roblox Developer Gamejam': ['First Contact · Team gamejam project', 'Roblox, Programming, Game Development, Teamwork'],
-        'Roblox Inspire Gamejam': ['One Tool, Many Uses · Magnet-based adventure', 'Roblox, Programming, Game Development'],
+        'Roblox Inspire Gamejam': ['One Tool, Many Uses · Magnet-O', 'Roblox, Programming, Game Development'],
         'Be A Dog Simulator': ['Multiplayer open-world game', 'Roblox, Multiplayer, Gameplay Systems, Programming'],
         'Flex Your Obby Skills on Others': ['Endlessly generated obstacle course', 'Roblox, Procedural Generation, Team Leadership'],
         'Stairway to Heaven (Obby)': ['Randomised obstacle course and progression', 'Roblox, Procedural Generation, Programming, Team Leadership']
