@@ -108,7 +108,15 @@
             media.append(img);
         });
         if (card.dataset.video) addVideo(media,card.dataset.video,card.dataset.poster || data.image?.src);
-        if (media.childElementCount) content.append(make('h3','','Project media'),media);
+        if (media.childElementCount) {
+            content.append(make('h3','','Project media'));
+            if (card.dataset.mediaNote) {
+                const note = make('p','project-focus-subtitle',card.dataset.mediaNote);
+                note.style.marginBottom = '14px';
+                content.append(note);
+            }
+            content.append(media);
+        }
         const href = card.dataset.link || data.extra[2];
         const url = href && safeURL(href);
         if (url) {
