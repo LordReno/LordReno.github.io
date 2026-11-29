@@ -1,65 +1,68 @@
-.projects {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    margin: 0 5vw;
+.projects{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:24px;margin:18px auto 36px;width:92%}
+.project-item{flex:0 0 calc((100% - 48px)/3);display:flex;flex-direction:column;min-width:0;padding:18px;background:white;border:1px solid #e5e5eb;border-bottom:4px solid #1e1e2f;border-radius:8px;box-shadow:0 4px 16px #1e1e2f0f;transition:transform .2s,box-shadow .2s}
+.project-item[role=button]{cursor:pointer}.project-item[role=button]:hover{transform:translateY(-3px);box-shadow:0 10px 24px #1e1e2f20}
+.project-item:focus-visible,.project-focus-dialog :focus-visible{outline:3px solid #6974bb;outline-offset:3px}
+.project-item .logo{width:100%;aspect-ratio:16/9;background:#f3f3f6;border-radius:6px;overflow:hidden}.project-item .logo img{width:100%;height:100%;object-fit:contain}
+.project-item .details{display:flex;flex-direction:column;flex:1;padding-top:15px}.project-item .date{min-height:23px;font-weight:700;color:#53546c;font-size:15px;margin-bottom:7px}.project-item h3{font-size:21px;line-height:1.3;min-height:2.6em;margin:0 0 10px}
+.section .project-item .details p{margin:0;font-size:15px;line-height:1.65;text-align:left;overflow-wrap:anywhere}.project-open-hint{margin-top:auto;padding-top:16px;font-size:13px;font-weight:700;color:#53546c}
+.project-focus-dialog{position:fixed;inset:0;margin:auto;width:min(940px,calc(100vw - 32px));max-height:90vh;overflow:auto;padding:0;border:1px solid #e5e5eb;border-radius:16px;background:white;color:#1e1e2f;box-shadow:0 25px 85px #0a0a1a48}
+.project-focus-dialog::backdrop{background:#121222bf;backdrop-filter:blur(7px)}.project-focus-hero{background:#f1f1f5}.project-focus-hero img{display:block;width:100%;height:clamp(220px,42vh,420px);object-fit:contain}
+.project-focus-close{position:sticky;top:14px;float:right;z-index:2;margin:14px 14px -60px 0;width:42px;height:42px;border:1px solid #ddd;border-radius:50%;background:white;color:#1e1e2f;font-size:27px;cursor:pointer}
+.project-focus-content{padding:clamp(22px,5vw,46px)}.project-focus-eyebrow{color:#53546c;font-size:13px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.project-focus-content h2{margin:9px 0 6px;font-size:clamp(27px,4vw,37px);line-height:1.2}.project-focus-subtitle{color:#53546c;font-size:17px}.project-focus-description{margin-top:25px;line-height:1.8;font-size:16px}.project-focus-content h3{font-size:18px;margin:27px 0 14px}
+.project-focus-skills{display:flex;flex-wrap:wrap;gap:9px}.project-focus-chip{border-radius:100px;background:#efeff5;padding:8px 13px;font-size:13px;font-weight:600}.project-focus-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}.project-focus-media img,.project-focus-media video,.project-focus-media iframe{width:100%;aspect-ratio:16/9;object-fit:contain;background:#f3f3f6;border:0;border-radius:8px;display:block}.project-focus-link,.project-video-play{display:inline-block;text-decoration:none;padding:12px 17px;border:0;border-radius:7px;background:#1e1e2f;color:white;font:inherit;font-weight:600;cursor:pointer}.project-video-play{width:100%;padding:0 0 12px;overflow:hidden}body.project-dialog-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.project-item{transition:none}}
+
+/* Keep cards proportional to the content area, even on ultrawide displays. */
+.content{min-width:0}
+.project-focus-dialog{width:min(1200px,calc(100vw - 48px));max-height:92dvh}
+.project-focus-hero{aspect-ratio:16/9;max-height:55dvh;display:grid;place-items:center;overflow:hidden}
+.project-focus-hero img,.project-focus-hero video,.project-focus-hero iframe{display:block;width:100%;height:100%;max-height:55dvh;object-fit:contain;border:0}
+.project-focus-hero .project-video-play{position:relative;width:100%;height:100%;padding:0;border-radius:0;background:#111;overflow:hidden}
+.project-focus-hero .project-video-play span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#1e1e2fdd;padding:12px 20px;border-radius:30px;white-space:nowrap}
+.project-gallery-nav{display:flex;align-items:center;gap:10px;padding:12px 18px;background:#f8f8fa;border-bottom:1px solid #e5e5eb}
+.project-gallery-track{display:flex;flex:1;min-width:0;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:4px;scroll-snap-type:x proximity}
+.project-gallery-thumb{position:relative;flex:0 0 94px;aspect-ratio:16/10;padding:3px;border:2px solid transparent;border-radius:8px;background:#e8e8ee;cursor:pointer;scroll-snap-align:center;overflow:hidden}
+.project-gallery-thumb[aria-pressed=true]{border-color:#1e1e2f;background:white;box-shadow:0 0 0 1px #1e1e2f}
+.project-gallery-thumb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
+.project-gallery-thumb span{position:absolute;inset:auto 4px 4px auto;background:#1e1e2f;color:white;border-radius:4px;padding:2px 5px;font-size:12px}
+.project-gallery-arrow{flex:0 0 40px;height:40px;border:1px solid #ddd;border-radius:50%;background:white;color:#1e1e2f;font-size:24px;cursor:pointer}
+.project-gallery-note{padding:8px 18px;color:#53546c;font-size:12px;background:#f8f8fa}
+@media(min-width:769px) and (max-width:1250px){.project-item{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:768px){
+ .projects{width:calc(100% - 20px);gap:14px;margin:12px auto 24px}
+ .project-item{flex-basis:100%;padding:12px;border-radius:8px}
+ .project-item h3{min-height:0;font-size:20px}
+ .project-item .details{padding-top:12px}
+ .project-focus-dialog{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;overscroll-behavior:contain}
+ .project-focus-close{top:max(10px,env(safe-area-inset-top));margin:10px 10px -54px 0}
+ .project-focus-hero{max-height:45dvh}
+ .project-focus-hero img,.project-focus-hero video,.project-focus-hero iframe{max-height:45dvh}
+ .project-gallery-nav{padding:8px;gap:5px}
+ .project-gallery-thumb{flex-basis:76px}
+ .project-gallery-arrow{flex-basis:36px;height:36px}
+ .project-focus-content{padding:20px 16px max(24px,env(safe-area-inset-bottom))}
+ .project-focus-description{margin-top:18px;line-height:1.65}
+ .project-gallery-note{padding:6px 12px}
 }
 
-.project-item {
-    display: flex;
-    flex-direction: column;
-    width: 400px;
-    align-items: center;
-    text-align: center;
-
-    background: #fff;
-    border-bottom: 4px solid #1e1e2f;
-    margin: 20px;
-    padding: 15px;
-    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
-    transition: width 0.2s;
+/* Isolate the media stage from the floating close button and centre all previews. */
+.project-focus-body{display:flow-root;position:relative;width:100%;clear:none}
+.project-focus-hero{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:min(55dvh,675px);aspect-ratio:auto}
+.project-focus-hero img,.project-focus-hero video,.project-focus-hero iframe{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center center;margin:0 auto}
+.project-focus-close{float:none;display:block;margin:14px 14px -56px auto}
+@media(max-width:768px){
+ .project-focus-hero{height:min(45dvh,56.25vw)}
+ .project-focus-close{margin:10px 10px -52px auto}
 }
 
-.logo {
-    flex-shrink: 0;
+/* Centre thumbnails when they fit; keep overflow accessible from the start. */
+.project-gallery-track{justify-content:safe center}
+@media(max-width:768px){
+ .project-gallery-track{justify-content:flex-start}
 }
 
-.logo img {
-    width: 300px;
-    height: auto;
-    object-fit: contain;
-    border-radius: 4px;
-}
-
-.date {
-    font-weight: bold;
-    color: #1e1e2f;
-    font-size: 18px;
-}
-
-.details h3 {
-    margin: 0;
-    font-size: 22px;
-}
-
-.details p {
-    margin: 4px 0;
-    font-size: 16px;
-    text-align: justify;
-}
-
-/* Mobile responsiveness. */
-@media (max-width: 768px) {
-    .projects {
-        margin: 0;
-    }
-
-    .project-item {
-        width: 350px;
-    }
-
-    .logo img {
-        width: 225px;
-    }
-}
+/* Small, non-interactive indicators on clickable project thumbnails. */
+.project-item .logo{position:relative}
+.project-thumbnail-indicators{position:absolute;bottom:6px;right:6px;display:flex;gap:4px;pointer-events:none}
+.project-thumbnail-indicator{display:grid;place-items:center;width:22px;height:22px;border-radius:4px;background:#1e1e2fe6;color:white}
+.project-thumbnail-indicator svg{width:14px;height:14px;display:block}

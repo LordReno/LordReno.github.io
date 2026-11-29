@@ -124,3 +124,8 @@
         display: none;
     }
 }
+/* Deep links from the portfolio briefly highlight the matching publication. */
+.publication-item[id]{scroll-margin-top:80px}
+.publication-item:target{animation:publication-highlight 4s ease-out both}
+@keyframes publication-highlight{0%,55%{background:#fff4cf;box-shadow:0 0 0 3px #d6a94b}100%{background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.1)}}
+@media(prefers-reduced-motion:reduce){.publication-item:target{animation-timing-function:steps(1,end)}}
