@@ -78,11 +78,90 @@
             media.append(video);
         }
     }
+    function buildGallery(hero, card, data) {
+        const items = [];
+        if (data.image) items.push({src:data.image.src,alt:data.image.alt || data.title,label:'Main image'});
+        (card.dataset.media || '').split(',').map(s=>s.trim()).filter(Boolean).forEach((src,i)=>{
+            const url = safeURL(src);
+            if (url) items.push({src:url.href,alt:data.title+' — image '+(i+1),label:'Image '+(i+1)});
+        });
+        if (card.dataset.video) {
+            const url = safeURL(card.dataset.video);
+            if (url) {
+                const host = url.hostname.replace(/^www\./,'');
+                const id = host === 'youtu.be' ? url.pathname.split('/')[1] : url.searchParams.get('v') || url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1];
+                const youtube = ['youtube.com','youtu.be','m.youtube.com'].includes(host);
+                if (!youtube || (id && /^[\w-]{11}$/.test(id))) {
+                    items.push({video:url.href,src:youtube?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':card.dataset.poster || data.image?.src,label:'Video'});
+                }
+            }
+        }
+        const wrapper = make('div','project-gallery');
+        if (!items.length) return wrapper;
+        const nav = make('div','project-gallery-nav');
+        nav.setAttribute('role','group');
+        nav.setAttribute('aria-label','Project media gallery');
+        const track = make('div','project-gallery-track');
+        const previous = make('button','project-gallery-arrow','‹');
+        const next = make('button','project-gallery-arrow','›');
+        previous.type = next.type = 'button';
+        previous.setAttribute('aria-label','Previous media');
+        next.setAttribute('aria-label','Next media');
+        let active = 0;
+        const buttons = items.map((item,i)=>{
+            const button = make('button','project-gallery-thumb');
+            button.type = 'button';
+            button.setAttribute('aria-label',item.label);
+            if (item.src) {
+                const image = make('img');
+                image.src = item.src;
+                image.alt = '';
+                button.append(image);
+            }
+            if (item.video) button.append(make('span','','▶'));
+            button.addEventListener('click',()=>select(i));
+            track.append(button);
+            return button;
+        });
+        function select(index, scroll=true) {
+            active = (index+items.length)%items.length;
+            const item = items[active];
+            // Replacing the preview also stops any previously playing video.
+            hero.replaceChildren();
+            if (item.video) addVideo(hero,item.video,card.dataset.poster || item.src);
+            else {
+                const image = make('img');
+                image.src = item.src;
+                image.alt = item.alt;
+                hero.append(image);
+            }
+            buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===active)));
+            if (scroll) {
+                const button = buttons[active];
+                track.scrollTo({left:button.offsetLeft-track.offsetLeft-(track.clientWidth-button.offsetWidth)/2,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+            }
+        }
+        previous.addEventListener('click',()=>select(active-1));
+        next.addEventListener('click',()=>select(active+1));
+        nav.addEventListener('keydown',e=>{
+            if (e.key==='ArrowLeft'||e.key==='ArrowRight') {
+                e.preventDefault();
+                select(active+(e.key==='ArrowRight'?1:-1));
+                buttons[active].focus({preventScroll:true});
+            }
+        });
+        if (items.length>1) nav.append(previous,track,next);
+        else nav.append(track);
+        wrapper.append(nav);
+        if (card.dataset.mediaNote) wrapper.append(make('p','project-gallery-note',card.dataset.mediaNote));
+        select(0,false);
+        return wrapper;
+    }
     function open(card, data) {
         trigger = card;
         body.replaceChildren();
         const hero = make('div','project-focus-hero');
-        if (data.image) hero.append(data.image.cloneNode(true));
+        const gallery = buildGallery(hero,card,data);
         const content = make('div','project-focus-content');
         const title = make('h2','',data.title);
         title.id = 'project-focus-title';
@@ -97,26 +176,6 @@
             skills.forEach(s=>chips.append(make('span','project-focus-chip',s)));
             content.append(make('h3','','Skills & technologies'),chips);
         }
-        const media = make('div','project-focus-media');
-        (card.dataset.media || '').split(',').map(s=>s.trim()).filter(Boolean).forEach((src,i)=>{
-            const url = safeURL(src);
-            if (!url) return;
-            const img = make('img');
-            img.src = url.href;
-            img.alt = data.title + ' — image ' + (i+1);
-            img.loading = 'lazy';
-            media.append(img);
-        });
-        if (card.dataset.video) addVideo(media,card.dataset.video,card.dataset.poster || data.image?.src);
-        if (media.childElementCount) {
-            content.append(make('h3','','Project media'));
-            if (card.dataset.mediaNote) {
-                const note = make('p','project-focus-subtitle',card.dataset.mediaNote);
-                note.style.marginBottom = '14px';
-                content.append(note);
-            }
-            content.append(media);
-        }
         const href = card.dataset.link || data.extra[2];
         const url = href && safeURL(href);
         if (url) {
@@ -126,7 +185,7 @@
             link.rel = 'noopener noreferrer';
             content.append(make('h3','','Explore further'),link);
         }
-        body.append(hero,content);
+        body.append(hero,gallery,content);
         dialog.showModal();
         dialog.scrollTop = 0;
         document.body.classList.add('project-dialog-open');
