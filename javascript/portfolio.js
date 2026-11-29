@@ -12,10 +12,10 @@
         'ECER - Botball Robotics Tournament': ['Autonomous robotics challenge', 'Robotics, Programming, Autonomous Systems'],
         'Muzeum (Voluntary)': ['Educational activities and volunteering', 'Teaching, Presentation Design, Teamwork'],
         'Future Technologies Conference|2026': ['Speech synthesis and neurodivergence', 'Research, Text-to-Speech, Large Language Models'],
-        'Intelligent Systems Conference': ['Neurodiverse communication and LLMs', 'Research, Large Language Models, AI', 'papers/PrePrint_SimulatingNeurodiverseCommunication.pdf'],
+        'Intelligent Systems Conference': ['Neurodiverse communication and LLMs', 'Research, Large Language Models, AI', 'publications.html#neurodiverse-communication'],
         'University of Malta Research Expo': ['PhD research presentation', 'Research, Academic Communication'],
-        'Future Technologies Conference|2025': ['Ethics of AI in virtual reality', 'AI Ethics, Virtual Reality, Research', 'papers/PrePrint_EthicsVrPaper.pdf'],
-        'Future Technologies Conference|2024': ['AI and learning engagement', 'AI, Educational Games, Research', 'papers/PrePrint_UserEngagement.pdf'],
+        'Future Technologies Conference|2025': ['Ethics of AI in virtual reality', 'AI Ethics, Virtual Reality, Research', 'publications.html#ethics-ai-vr'],
+        'Future Technologies Conference|2024': ['AI and learning engagement', 'AI, Educational Games, Research', 'publications.html#beyond-the-maze'],
         'University of Malta Gamejam|2023': ['Destined for Escape · Third place', 'Unity, Game Design, Enemy AI, Team Leadership'],
         'University of Malta Gamejam|2022': ['DABDA · Procedurally generated platformer', 'Unity, Programming, Procedural Generation'],
         'Roblox Developer Gamejam': ['First Contact · Team gamejam project', 'Roblox, Programming, Game Development, Teamwork'],
@@ -47,6 +47,35 @@
             return ['http:', 'https:'].includes(url.protocol) ? url : null;
         } catch { return null; }
     };
+    function projectLink(card, data) {
+        const url = safeURL(card.dataset.link || data.extra[2] || '');
+        if (!(card.dataset.link || data.extra[2]) || !url) return null;
+        const research = url.pathname.endsWith('/publications.html') && Boolean(url.hash);
+        const game = Boolean(card.closest('#games'));
+        return { url, research, label: card.dataset.linkLabel || (research ? 'Read research paper ↗' : game ? 'Play the Game ↗' : 'View project ↗') };
+    }
+    function addIndicators(card, data) {
+        const logo = card.querySelector('.logo');
+        if (!logo) return;
+        const hasMedia = [card.dataset.media, card.dataset.video].some(value => (value || '').split(',').some(s => s.trim() && safeURL(s.trim())));
+        const hasLink = Boolean(projectLink(card, data));
+        const holder = make('span', 'project-thumbnail-indicators');
+        const icons = {
+            media: '<rect x="3" y="6" width="15" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11M5 17l4-4 3 3 2-2 2 2"/><circle cx="7.5" cy="10" r="1"/>',
+            link: '<path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/>'
+        };
+        function icon(type, label) {
+            const badge = make('span', 'project-thumbnail-indicator');
+            badge.title = label;
+            badge.setAttribute('aria-hidden', 'true');
+            badge.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + icons[type] + '</svg>';
+            holder.append(badge);
+        }
+        if (hasMedia) icon('media', 'Additional images or videos');
+        if (hasLink) icon('link', 'Project or publication link');
+        if (holder.childElementCount) logo.append(holder);
+        return (hasMedia ? ', additional media' : '') + (hasLink ? ', external or publication link' : '');
+    }
     function addVideo(media, value, poster) {
         const url = safeURL(value);
         if (!url) return;
@@ -177,13 +206,14 @@
             skills.forEach(s => chips.append(make('span', 'project-focus-chip', s)));
             content.append(make('h3', '', 'Skills & technologies'), chips);
         }
-        const href = card.dataset.link || data.extra[2];
-        const url = href && safeURL(href);
-        if (url) {
-            const link = make('a', 'project-focus-link', card.dataset.linkLabel || (data.extra[2] && !card.dataset.link ? 'Read research paper ↗' : 'View project ↗'));
-            link.href = url.href;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
+        const destination = projectLink(card, data);
+        if (destination) {
+            const link = make('a', 'project-focus-link', destination.label);
+            link.href = destination.url.href;
+            if (!destination.research) {
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+            }
             content.append(make('h3', '', 'Explore further'), link);
         }
         body.append(hero, gallery, content);
@@ -208,7 +238,7 @@
         card.setAttribute('role', 'button');
         card.tabIndex = 0;
         card.setAttribute('aria-haspopup', 'dialog');
-        card.setAttribute('aria-label', 'Explore ' + title + ' ' + date);
+        card.setAttribute('aria-label', 'Explore ' + title + ' ' + date + (addIndicators(card, data) || ''));
         card.querySelector('.details')?.append(make('span', 'project-open-hint', 'Explore project ↗'));
         card.addEventListener('click', e => { if (!e.target.closest('a,button')) open(card, data); });
         card.addEventListener('keydown', e => { if (e.target === card && ['Enter', ' '].includes(e.key)) { e.preventDefault(); open(card, data); } });
