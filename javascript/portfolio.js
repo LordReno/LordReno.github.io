@@ -22,7 +22,8 @@
         'Roblox Inspire Gamejam': ['One Tool, Many Uses · Magnet-O', 'Roblox, Programming, Game Development'],
         'Be A Dog Simulator': ['Multiplayer open-world game', 'Roblox, Multiplayer, Gameplay Systems, Programming'],
         'Flex Your Obby Skills on Others': ['Endlessly generated obstacle course', 'Roblox, Procedural Generation, Team Leadership'],
-        'Stairway to Heaven (Obby)': ['Randomised obstacle course and progression', 'Roblox, Procedural Generation, Programming, Team Leadership']
+        'Stairway to Heaven (Obby)': ['Randomised obstacle course and progression', 'Roblox, Procedural Generation, Programming, Team Leadership'],
+        'Amusnet Gaming Hackathon 2026': ['Tempus Anima', 'Godot, Programming, Game Development']
     };
     const cards = document.querySelectorAll('#portfolio .project-item, #games .project-item');
     if (!cards.length || typeof HTMLDialogElement === 'undefined') return;
